@@ -1,0 +1,5 @@
+# Niemals echte Kunden-PDFs ins Repo!
+*.pdf
+node_modules/
+.DS_Store
+Thumbs.db

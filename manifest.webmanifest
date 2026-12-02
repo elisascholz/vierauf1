@@ -1,0 +1,12 @@
+{
+  "name": "QR-Druckbogen",
+  "short_name": "Druckbogen",
+  "description": "4 PDF-Seiten pro A4-Blatt – lokal, ohne Upload.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8f7",
+  "theme_color": "#2f5d50",
+  "lang": "de",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

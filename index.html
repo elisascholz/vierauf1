@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+    Sicherheitsrichtlinie: Die Seite darf nur eigene Dateien laden und KEINE Netzwerkverbindungen
+    aufbauen (connect-src 'none'). Die PDF kann die Seite also technisch nicht verlassen.
+  -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>QR-Druckbogen – 4 Seiten pro Blatt</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#2f5d50">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>QR-Druckbogen</h1>
+      <p class="lead">Fasst je 4 Seiten deiner PDF auf ein A4-Blatt zusammen, zum Drucken und Ausschneiden.</p>
+      <p class="privacy">🔒 Deine Datei wird nur auf diesem Gerät verarbeitet und nirgendwohin hochgeladen. Das Tool funktioniert auch offline.</p>
+    </header>
+
+    <section id="drop" class="drop" tabindex="0" role="button" aria-label="PDF auswählen">
+      <p class="drop-title">PDF hierher ziehen</p>
+      <p>oder <span class="link">Datei auswählen</span></p>
+      <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+    </section>
+
+    <section class="options">
+      <fieldset>
+        <legend>Reihenfolge</legend>
+        <label><input type="radio" name="order" value="stapel" checked>
+          <span><strong>Stapelschnitt</strong> (empfohlen): Ganzen Stapel auf einmal schneiden, die vier Häufchen aufeinanderlegen, fertig sortiert.</span></label>
+        <label><input type="radio" name="order" value="normal">
+          <span><strong>Fortlaufend</strong>: Blatt 1 = Seiten 1–4, Blatt 2 = Seiten 5–8 …</span></label>
+      </fieldset>
+      <label class="check"><input id="cutlines" type="checkbox" checked> Schnittlinien einzeichnen</label>
+      <label class="check"><input id="padding" type="checkbox" checked> Kleiner Rand um jede Seite (gegen abgeschnittene Ränder beim Drucken)</label>
+    </section>
+
+    <section id="status" class="status" hidden>
+      <progress id="progress" max="100" value="0"></progress>
+      <p id="message"></p>
+      <a id="download" class="button" hidden>Druckbogen herunterladen</a>
+    </section>
+
+    <footer>
+      <details>
+        <summary>Tipps zum Drucken</summary>
+        <ul>
+          <li>Im Druckdialog <strong>„Tatsächliche Größe“ / 100 %</strong> wählen, nicht „An Seite anpassen“.</li>
+          <li>Beim Stapelschnitt: alle Blätter bündig stapeln, einmal waagerecht und einmal senkrecht schneiden.
+            Dann die Häufchen in dieser Reihenfolge aufeinanderlegen: oben links, oben rechts, unten links, unten rechts.</li>
+        </ul>
+      </details>
+    </footer>
+  </main>
+  <script src="pdf-lib.min.js"></script>
+  <script src="nup.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
